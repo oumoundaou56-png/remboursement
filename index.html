@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💗 Remboursement de Seydina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --green-400: #4ade80;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+            --blue-500: #3b82f6;
+            --orange-500: #f97316;
+            --purple-500: #a855f7;
+
+```
+        --bg-main: linear-gradient(160deg, #fdf2f8 0%, #fce7f3 30%, #fbcfe8 60%, #fdf2f8 100%);
+        --bg-card: rgba(255, 255, 255, 0.9);
+        --bg-card-solid: #ffffff;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --text-muted: #9ca3af;
+        --border-light: rgba(236, 72, 153, 0.1);
+        --shadow-sm: 0 4px 6px -1px rgba(236, 72, 153, 0.1);
+        --shadow-md: 0 10px 25px -5px rgba(236, 72, 153, 0.15);
+        --shadow-lg: 0 25px 50px -12px rgba(236, 72, 153, 0.25);
+        --shadow-glow: 0 0 40px rgba(236, 72, 153, 0.2);
+    }
+
+    .dark-mode {
+        --bg-main: linear-gradient(160deg, #0f0a1a 0%, #1a1025 30%, #1e1530 60%, #0f0a1a 100%);
+        --bg-card: rgba(30, 20, 40, 0.9);
+        --bg-card-solid: #1e1430;
+        --text-primary: #f8fafc;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+        --border-light: rgba(236, 72, 153, 0.2);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        --shadow-glow: 0 0 60px rgba(236, 72, 153, 0.15);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: var(--bg-main);
+        min-height: 100vh;
+        color: var(--text-primary);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-x: hidden;
+    }
+
+    .bg-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -2;
+        background: var(--bg-main);
+    }
+
+    .orbs {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.5;
+        animation: float 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+        width: 400px;
+        height: 400px;
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(244, 114, 182, 0.2));
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .orb-2 {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+        top: 50%;
+        right: -100px;
+        animation-delay: -5s;
+    }
+
+    .orb-3 {
+        width: 350px;
+        height: 350px;
+        background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(251, 113, 133, 0.2));
+        bottom: -100px;
+        left: 30%;
+        animation-delay: -10s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        25% { transform: translate(50px, 50px) scale(1.1); }
+        50% { transform: translate(0, 100px) scale(1); }
+        75% { transform: translate(-50px, 50px) scale(0.9); }
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 15px 20px;
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+        padding: 10px 20px;
+        box-shadow: var(--shadow-md);
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--text-primary);
+    }
+
+    .nav-brand .logo {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .nav-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: none;
+        background: var(--bg-card-solid);
+        color: var(--text-primary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .main-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 90px 20px 40px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 40px 20px 50px;
+        position: relative;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--pink-100), var(--pink-50));
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--pink-600);
+        margin-bottom: 20px;
+        border: 1px solid var(--pink-200);
+    }
+
+    .dark-mode .hero-badge {
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1));
+        border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--pink-600), var(--pink-500), var(--purple-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .hero .friend-name {
+        color: var(--pink-500);
+        font-weight: 700;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 25px 20px;
+        text-align: center;
+        border: 1px solid var(--border-light);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .stat-card:hover::before {
+        opacity: 1;
+    }
+
+    .stat-card.highlight {
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        color: white;
+        box-shadow: var(--shadow-glow);
+    }
+
+    .stat-card.highlight::before {
+        display: none;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--pink-100);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto 15px;
+    }
+
+    .stat-card.highlight .stat-icon {
+        background: rgba(255,255,255,0.2);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .stat-card.highlight .stat-label {
+        color: rgba(255,255,255,0.8);
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-primary);
+    }
+
+    .stat-card.highlight .stat-value {
+        color: white;
+    }
+
+    .progress-section {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 25px;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .progress-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .progress-title .icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .progress-title h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .progress-percentage {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .progress-bar-container {
+        background: var(--pink-100);
+        border-radius: 100px;
+        height: 20px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .dark-mode .progress-bar-container {
+        background: rgba(236, 72, 153, 0.2);
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--pink-500), var(--pink-400), var(--purple-500));
+        border-radius: 100px;
+        width: 0%;
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .progress-milestones {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .milestone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .milestone-dot {
+        width: 16px;
+        height: 16px;
+        background: var(--pink-200);
+        border-radius: 50%;
+        border: 3px solid var(--bg-card-solid);
+        transition: all 0.3s ease;
+    }
+
+    .milestone.reached .milestone-dot {
+        background: var(--green-500);
+        box-shadow: 0 0 10px var(--green-500);
+    }
+
+    .milestone-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .milestone.reached .milestone-label {
+        color: var(--green-500);
+    }
+
+    .timeline-section {
+        margin-bottom: 25px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .section-title .icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .section-title h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .payments-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .payment-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid var(--border-light);
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+    }
+
+    .payment-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(180deg, var(--pink-400), var(--pink-500));
+        transition: all 0.3s ease;
+    }
+
+    .payment-card:hover {
+        transform: translateX(8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .payment-card.completed {
+        border-color: var(--green-400);
+    }
+
+    .payment-card.completed::before {
+        background: linear-gradient(180deg, var(--green-400), var(--green-500));
+        width: 6px;
+    }
+
+    .payment-main {
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .payment-checkbox {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .payment-checkbox input {
+        display: none;
+    }
+
+    .checkbox-custom {
+        width: 32px;
+        height: 32px;
+        border: 2px solid var(--pink-300);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--bg-card-solid);
+    }
+
+    .checkbox-custom:hover {
+        border-color: var(--pink-400);
+        transform: scale(1.1);
+    }
+
+    .payment-checkbox input:checked + .checkbox-custom {
+        background: linear-gradient(135deg, var(--green-400), var(--green-500));
+        border-color: var(--green-500);
+        box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+    }
+
+    .checkbox-custom svg {
+        width: 18px;
+        height: 18px;
+        stroke: white;
+        stroke-width: 3;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.2s ease;
+    }
+
+    .payment-checkbox input:checked + .checkbox-custom svg {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .payment-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .payment-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+    }
+
+    .payment-number {
+        width: 28px;
+        height: 28px;
+        background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+        color: white;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .payment-card.completed .payment-number {
+        background: linear-gradient(135deg, var(--green-400), var(--green-500));
+    }
+
+    .payment-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .payment-badge {
+        padding: 5px 12px;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: var(--pink-100);
+        color: var(--pink-600);
+    }
+
+    .dark-mode .payment-badge {
+        background: rgba(236, 72, 153, 0.2);
+    }
+
+    .payment-card.completed .payment-badge {
+        background: var(--green-500);
+        color: white;
+    }
+
+    .payment-date {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .payment-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+    }
+
+    .payment-amount {
+        text-align: right;
+    }
+
+    .payment-amount .value {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .payment-card.completed .payment-amount .value {
+        background: linear-gradient(135deg, var(--green-500), var(--green-400));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .payment-amount .remaining {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .notify-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, var(--green-400), var(--green-500));
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    }
+
+    .notify-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+    }
+
+    .payment-card.completed .notify-btn {
+        display: flex;
+    }
+
+    .config-section {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid var(--border-light);
+    }
+
+    .config-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+
+    .config-header .icon {
+        width: 40px;
+        height: 40px;
+        background: var(--pink-100);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .dark-mode .config-header .icon {
+        background: rgba(236, 72, 153, 0.2);
+    }
+
+    .config-header h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        flex: 1;
+    }
+
+    .config-header .toggle-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .config-header.collapsed .toggle-icon {
+        transform: rotate(-90deg);
+    }
+
+    .config-content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-height: 200px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .config-content.collapsed {
+        max-height: 0;
+        opacity: 0;
+        margin-top: 0;
+    }
+
+    .config-input-group {
+        position: relative;
+    }
+
+    .config-input-group .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.1rem;
+        color: var(--text-muted);
+    }
+
+    .config-input {
+        width: 100%;
+        padding: 14px 14px 14px 48px;
+        border: 2px solid var(--border-light);
+        border-radius: 14px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        background: var(--bg-card-solid);
+        color: var(--text-primary);
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .config-input:focus {
+        border-color: var(--pink-400);
+        box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+    }
+
+    .config-input::placeholder {
+        color: var(--text-muted);
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        margin-bottom: 25px;
+    }
+
+    .dark-mode .info-box {
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.15));
+    }
+
+    .info-box .icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .info-box .text {
+        font-size: 0.9rem;
+        color: #92400e;
+        line-height: 1.6;
+    }
+
+    .dark-mode .info-box .text {
+        color: #fcd34d;
+    }
+
+    .summary-card {
+        background: linear-gradient(135deg, var(--green-400), var(--green-500));
+        border-radius: 24px;
+        padding: 35px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 25px;
+        box-shadow: 0 20px 40px rgba(34, 197, 94, 0.3);
+    }
+
+    .summary-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+    }
+
+    .summary-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .summary-card h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        opacity: 0.9;
+        margin-bottom: 8px;
+    }
+
+    .summary-card .date {
+        font-size: 1.8rem;
+        font-weight: 800;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        padding: 18px 25px;
+        border: none;
+        border-radius: 16px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        color: white;
+        box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+    }
+
+    .btn-secondary {
+        background: var(--bg-card);
+        color: var(--text-primary);
+        border: 2px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--pink-300);
+        background: var(--pink-50);
+    }
+
+    .dark-mode .btn-secondary:hover {
+        background: rgba(236, 72, 153, 0.1);
+    }
+
+    .history-section {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 25px;
+        border: 1px solid var(--border-light);
+        margin-bottom: 25px;
+    }
+
+    .history-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .history-header .icon {
+        width: 40px;
+        height: 40px;
+        background: var(--pink-100);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .dark-mode .history-header .icon {
+        background: rgba(236, 72, 153, 0.2);
+    }
+
+    .history-header h3 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .history-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        background: var(--pink-50);
+        border-radius: 12px;
+        font-size: 0.9rem;
+    }
+
+    .dark-mode .history-item {
+        background: rgba(236, 72, 153, 0.1);
+    }
+
+    .history-item .emoji {
+        font-size: 1.2rem;
+    }
+
+    .history-item .text {
+        flex: 1;
+        color: var(--text-secondary);
+    }
+
+    .history-item .time {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .history-empty {
+        text-align: center;
+        padding: 30px;
+        color: var(--text-muted);
+    }
+
+    .footer {
+        text-align: center;
+        padding: 30px 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    .footer .heart {
+        color: var(--pink-500);
+        display: inline-block;
+        animation: heartbeat 1.5s ease infinite;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    .notification {
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-150px);
+        background: var(--bg-card-solid);
+        border-radius: 16px;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-light);
+        z-index: 1000;
+        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        max-width: 90%;
+    }
+
+    .notification.show {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .notification .icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .notification .content h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .notification .content p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+
+    .notification .close {
+        background: var(--pink-100);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--pink-500);
+        font-size: 1rem;
+        margin-left: 10px;
+        transition: all 0.2s;
+    }
+
+    .notification .close:hover {
+        background: var(--pink-200);
+    }
+
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 20px;
+    }
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal {
+        background: var(--bg-card-solid);
+        border-radius: 28px;
+        padding: 35px;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid var(--border-light);
+    }
+
+    @keyframes modalIn {
+        from { transform: scale(0.9) translateY(20px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 25px;
+        box-shadow: 0 15px 40px rgba(236, 72, 153, 0.3);
+    }
+
+    .modal h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .modal p {
+        color: var(--text-secondary);
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    .modal-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .modal-btn {
+        padding: 16px 24px;
+        border: none;
+        border-radius: 14px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .modal-btn.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); color: white; }
+    .modal-btn.sms { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+    .modal-btn.email { background: linear-gradient(135deg, #f97316, #ea580c); color: white; }
+    .modal-btn.cancel { background: var(--pink-100); color: var(--pink-700); }
+    .dark-mode .modal-btn.cancel { background: rgba(236, 72, 153, 0.2); color: var(--pink-400); }
+
+    .confetti-container, .hearts-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+    }
+
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: confetti-fall 3s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .floating-heart {
+        position: absolute;
+        animation: heart-float 2s ease-out forwards;
+    }
+
+    @keyframes heart-float {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(0.3); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+        .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+        .stat-card { padding: 20px 15px; }
+        .config-content { grid-template-columns: 1fr; }
+        .action-buttons { grid-template-columns: 1fr; }
+        .payment-main { flex-wrap: wrap; }
+        .payment-right { width: 100%; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border-light); }
+        .progress-milestones { display: none; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+```
+<div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-brand">
+        <div class="logo">💗</div>
+        <span>Remboursement Seydina</span>
+    </div>
+    <div class="nav-actions">
+        <button class="nav-btn" onclick="toggleTheme()" id="theme-btn" title="Changer de thème">🌙</button>
+        <button class="nav-btn" onclick="shareDocument()" title="Partager">📤</button>
+    </div>
+</nav>
+
+<div class="notification" id="notification">
+    <div class="icon">💖</div>
+    <div class="content">
+        <h4 id="notif-title">Notification</h4>
+        <p id="notif-text">Message</p>
+    </div>
+    <button class="close" onclick="hideNotification()">×</button>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <div class="modal-icon">📤</div>
+        <h3>Prévenir Seydina</h3>
+        <p id="modal-text">Choisis comment lui envoyer le message</p>
+        <div class="modal-btns">
+            <button class="modal-btn whatsapp" onclick="sendNotification('whatsapp')">💬 WhatsApp</button>
+            <button class="modal-btn sms" onclick="sendNotification('sms')">📱 SMS</button>
+            <button class="modal-btn email" onclick="sendNotification('email')">📧 Email</button>
+            <button class="modal-btn cancel" onclick="closeModal()">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<main class="main-container">
+    <section class="hero">
+        <div class="hero-badge">
+            <span>🤝</span> Entre potes
+        </div>
+        <h1>Je rembourse Seydina 💸</h1>
+        <p>Suivi transparent pour que <span class="friend-name">Seydina</span> voie où j'en suis !</p>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Je lui dois</div>
+            <div class="stat-value">300 €</div>
+        </div>
+        <div class="stat-card highlight">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Déjà remboursé</div>
+            <div class="stat-value" id="stat-paid">0 €</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">Il me reste</div>
+            <div class="stat-value" id="stat-remaining">300 €</div>
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <div class="progress-header">
+            <div class="progress-title">
+                <div class="icon">📊</div>
+                <h2>Ma progression</h2>
+            </div>
+            <div class="progress-percentage" id="progress-percent">0%</div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+        <div class="progress-milestones">
+            <div class="milestone reached" id="milestone-0"><div class="milestone-dot"></div><div class="milestone-label">Début</div></div>
+            <div class="milestone" id="milestone-25"><div class="milestone-dot"></div><div class="milestone-label">25%</div></div>
+            <div class="milestone" id="milestone-50"><div class="milestone-dot"></div><div class="milestone-label">50%</div></div>
+            <div class="milestone" id="milestone-75"><div class="milestone-dot"></div><div class="milestone-label">75%</div></div>
+            <div class="milestone" id="milestone-100"><div class="milestone-dot"></div><div class="milestone-label">100%</div></div>
+        </div>
+    </section>
+
+    <section class="config-section">
+        <div class="config-header" onclick="toggleConfig()">
+            <div class="icon">⚙️</div>
+            <h3>Contact de Seydina</h3>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="config-content" id="config-content">
+            <div class="config-input-group">
+                <span class="input-icon">📱</span>
+                <input type="tel" class="config-input" id="creditor-phone" placeholder="Son numéro (ex: +33612345678)">
+            </div>
+            <div class="config-input-group">
+                <span class="input-icon">📧</span>
+                <input type="email" class="config-input" id="creditor-email" placeholder="Son email">
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="section-header">
+            <div class="section-title">
+                <div class="icon">💳</div>
+                <h2>Mes versements</h2>
+            </div>
+        </div>
+
+        <div class="payments-container">
+            <div class="payment-card" id="payment-1">
+                <div class="payment-main">
+                    <label class="payment-checkbox">
+                        <input type="checkbox" id="check-1" onchange="updatePayment(1, event)">
+                        <div class="checkbox-custom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </label>
+                    <div class="payment-info">
+                        <div class="payment-top">
+                            <span class="payment-number">1</span>
+                            <span class="payment-title">Premier virement</span>
+                            <span class="payment-badge" id="badge-1">En attente</span>
+                        </div>
+                        <div class="payment-date">📅 Entre le 4 et le 11 février</div>
+                    </div>
+                    <div class="payment-right">
+                        <div class="payment-amount">
+                            <div class="value">145 €</div>
+                            <div class="remaining">Restera : 155 €</div>
+                        </div>
+                        <button class="notify-btn" onclick="openModal(1)" title="Prévenir Seydina">📤</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card" id="payment-2">
+                <div class="payment-main">
+                    <label class="payment-checkbox">
+                        <input type="checkbox" id="check-2" onchange="updatePayment(2, event)">
+                        <div class="checkbox-custom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </label>
+                    <div class="payment-info">
+                        <div class="payment-top">
+                            <span class="payment-number">2</span>
+                            <span class="payment-title">Après mes cours</span>
+                            <span class="payment-badge" id="badge-2">En attente</span>
+                        </div>
+                        <div class="payment-date">📅 Mi-février (2 séances de tutorat)</div>
+                    </div>
+                    <div class="payment-right">
+                        <div class="payment-amount">
+                            <div class="value">60 €</div>
+                            <div class="remaining">Restera : 95 €</div>
+                        </div>
+                        <button class="notify-btn" onclick="openModal(2)" title="Prévenir Seydina">📤</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card" id="payment-3">
+                <div class="payment-main">
+                    <label class="payment-checkbox">
+                        <input type="checkbox" id="check-3" onchange="updatePayment(3, event)">
+                        <div class="checkbox-custom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </label>
+                    <div class="payment-info">
+                        <div class="payment-top">
+                            <span class="payment-number">3</span>
+                            <span class="payment-title">Semaine suivante</span>
+                            <span class="payment-badge" id="badge-3">En attente</span>
+                        </div>
+                        <div class="payment-date">📅 Fin février (2 séances de tutorat)</div>
+                    </div>
+                    <div class="payment-right">
+                        <div class="payment-amount">
+                            <div class="value">60 €</div>
+                            <div class="remaining">Restera : 35 €</div>
+                        </div>
+                        <button class="notify-btn" onclick="openModal(3)" title="Prévenir Seydina">📤</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card" id="payment-4">
+                <div class="payment-main">
+                    <label class="payment-checkbox">
+                        <input type="checkbox" id="check-4" onchange="updatePayment(4, event)">
+                        <div class="checkbox-custom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </label>
+                    <div class="payment-info">
+                        <div class="payment-top">
+                            <span class="payment-number">4</span>
+                            <span class="payment-title">Dernier versement 🎉</span>
+                            <span class="payment-badge" id="badge-4">En attente</span>
+                        </div>
+                        <div class="payment-date">📅 Début mars</div>
+                    </div>
+                    <div class="payment-right">
+                        <div class="payment-amount">
+                            <div class="value">35 €</div>
+                            <div class="remaining" style="color: var(--green-500)">Terminé ! ✨</div>
+                        </div>
+                        <button class="notify-btn" onclick="openModal(4)" title="Prévenir Seydina">📤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="info-box">
+        <div class="icon">💡</div>
+        <div class="text">
+            <strong>Comment je rembourse :</strong> Avec mes cours de tutorat à 30 € la séance ! J'ai environ 2 séances par semaine, donc ça avance bien 💪
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon">🎯</div>
+        <h3>Seydina sera remboursé</h3>
+        <div class="date">Début mars 2025</div>
+    </div>
+
+    <section class="history-section">
+        <div class="history-header">
+            <div class="icon">📜</div>
+            <h3>Historique</h3>
+        </div>
+        <div class="history-list" id="history-list">
+            <div class="history-empty">Aucune action pour l'instant</div>
+        </div>
+    </section>
+
+    <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="resetAll()">🔄 Réinitialiser</button>
+        <button class="btn btn-primary" onclick="shareDocument()">📤 Envoyer à Seydina</button>
+    </div>
+
+    <footer class="footer">
+        <p>Fait avec <span class="heart">💗</span> pour rembourser mon pote</p>
+        <p style="margin-top: 5px; font-size: 0.8rem;">Créé le <span id="date-gen"></span></p>
+    </footer>
+</main>
+
+<script>
+    const payments = {
+        1: { amount: 145, completed: false, remaining: 155, title: 'Premier virement' },
+        2: { amount: 60, completed: false, remaining: 95, title: 'Après mes cours' },
+        3: { amount: 60, completed: false, remaining: 35, title: 'Semaine suivante' },
+        4: { amount: 35, completed: false, remaining: 0, title: 'Dernier versement' }
+    };
+    const totalDebt = 300;
+    const friendName = 'Seydina';
+    let currentPaymentId = null;
+    let isDarkMode = false;
+    let history = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        document.getElementById('date-gen').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+        });
+    });
+
+    function toggleTheme() {
+        isDarkMode = !isDarkMode;
+        document.body.classList.toggle('dark-mode', isDarkMode);
+        document.getElementById('theme-btn').textContent = isDarkMode ? '☀️' : '🌙';
+        localStorage.setItem('darkMode', isDarkMode);
+        addHistory('🎨', isDarkMode ? 'Mode sombre activé' : 'Mode clair activé');
+    }
+
+    function toggleConfig() {
+        const content = document.getElementById('config-content');
+        const header = document.querySelector('.config-header');
+        content.classList.toggle('collapsed');
+        header.classList.toggle('collapsed');
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem('remboursementSeydina');
+        if (saved) {
+            const state = JSON.parse(saved);
+            
+            if (state.darkMode) {
+                isDarkMode = true;
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-btn').textContent = '☀️';
+            }
+            
+            Object.keys(state.payments || {}).forEach(id => {
+                payments[id].completed = state.payments[id];
+                document.getElementById(`check-${id}`).checked = state.payments[id];
+                if (state.payments[id]) {
+                    document.getElementById(`payment-${id}`).classList.add('completed');
+                    document.getElementById(`badge-${id}`).textContent = 'Fait ✓';
+                }
+            });
+            
+            if (state.phone) document.getElementById('creditor-phone').value = state.phone;
+            if (state.email) document.getElementById('creditor-email').value = state.email;
+            if (state.history) {
+                history = state.history;
+                renderHistory();
+            }
+            
+            updateProgress();
+        }
+    }
+
+    function saveState() {
+        const state = {
+            payments: {},
+            phone: document.getElementById('creditor-phone').value,
+            email: document.getElementById('creditor-email').value,
+            darkMode: isDarkMode,
+            history: history.slice(-20)
+        };
+        Object.keys(payments).forEach(id => state.payments[id] = payments[id].completed);
+        localStorage.setItem('remboursementSeydina', JSON.stringify(state));
+    }
+
+    function updatePayment(id, event) {
+        const checkbox = document.getElementById(`check-${id}`);
+        const card = document.getElementById(`payment-${id}`);
+        const badge = document.getElementById(`badge-${id}`);
+        
+        payments[id].completed = checkbox.checked;
+        
+        if (checkbox.checked) {
+            card.classList.add('completed');
+            badge.textContent = 'Fait ✓';
+            showNotification('Virement noté ! 💸', `${payments[id].amount} € envoyé à ${friendName}`);
+            createHearts(event);
+            addHistory('✅', `${payments[id].amount} € envoyé à ${friendName}`);
+        } else {
+            card.classList.remove('completed');
+            badge.textContent = 'En attente';
+            showNotification('Annulé', `Versement de ${payments[id].amount} € retiré`);
+            addHistory('↩️', `Versement annulé`);
+        }
+        
+        updateProgress();
+        saveState();
+        
+        if (Object.values(payments).every(p => p.completed)) {
+            setTimeout(() => {
+                showNotification('🎉 YES !', `${friendName} est remboursé !`);
+                createConfetti();
+                addHistory('🎉', `${friendName} entièrement remboursé !`);
+            }, 500);
+        }
+    }
+
+    function updateProgress() {
+        let paid = 0;
+        Object.values(payments).forEach(p => { if (p.completed) paid += p.amount; });
+        const remaining = totalDebt - paid;
+        const percent = Math.round((paid / totalDebt) * 100);
+        
+        document.getElementById('stat-paid').textContent = paid + ' €';
+        document.getElementById('stat-remaining').textContent = remaining + ' €';
+        document.getElementById('progress-percent').textContent = percent + '%';
+        document.getElementById('progress-bar').style.width = percent + '%';
+        
+        [25, 50, 75, 100].forEach(m => {
+            document.getElementById(`milestone-${m}`).classList.toggle('reached', percent >= m);
+        });
+    }
+
+    function addHistory(emoji, text) {
+        const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        history.unshift({ emoji, text, time });
+        renderHistory();
+        saveState();
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('history-list');
+        if (history.length === 0) {
+            list.innerHTML = '<div class="history-empty">Aucune action pour l\'instant</div>';
+            return;
+        }
+        list.innerHTML = history.slice(0, 10).map(h => `
+            <div class="history-item">
+                <span class="emoji">${h.emoji}</span>
+                <span class="text">${h.text}</span>
+                <span class="time">${h.time}</span>
+            </div>
+        `).join('');
+    }
+
+    function showNotification(title, text) {
+        const n = document.getElementById('notification');
+        document.getElementById('notif-title').textContent = title;
+        document.getElementById('notif-text').textContent = text;
+        n.classList.add('show');
+        setTimeout(() => n.classList.remove('show'), 4000);
+    }
+
+    function hideNotification() {
+        document.getElementById('notification').classList.remove('show');
+    }
+
+    function openModal(id) {
+        currentPaymentId = id;
+        document.getElementById('modal-text').textContent = `Dire à ${friendName} que tu lui as envoyé ${payments[id].amount} €`;
+        document.getElementById('modal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('modal').classList.remove('show');
+        currentPaymentId = null;
+    }
+
+    function sendNotification(method) {
+        const p = payments[currentPaymentId];
+        let paid = 0;
+        Object.values(payments).forEach(x => { if (x.completed) paid += x.amount; });
+        const remaining = totalDebt - paid;
+        const percent = Math.round((paid / totalDebt) * 100);
+        const phone = document.getElementById('creditor-phone').value;
+        const email = document.getElementById('creditor-email').value;
+        const today = new Date().toLocaleDateString('fr-FR');
+        
+        const bar = '▓'.repeat(Math.floor(percent/10)) + '░'.repeat(10 - Math.floor(percent/10));
+        
+        let msg;
+        if (remaining === 0) {
+            msg = `Hey ${friendName} ! 👋
+```
+
+🎉 C’est bon, je t’ai TOUT remboursé !
+
+💸 Dernier virement : ${p.amount} €
+📅 Date : ${today}
+
+━━━━━━━━━━━━━━━━
+Total remboursé : 300 €
+${bar} 100%
+━━━━━━━━━━━━━━━━
+
+Merci  
+Tout est remboursé ! 🙏`; } else { msg = `Hey ${friendName} ! 👋
+
+Je viens de te faire un virement 💸
+
+💰 Montant : ${p.amount} €
+📅 Date : ${today}
+
+━━━━━━━━━━━━━━━━
+📊 Où on en est :
+━━━━━━━━━━━━━━━━
+• Je te devais : 300 €
+• Déjà remboursé : ${paid} €
+• Il me reste : ${remaining} €
+
+${bar} ${percent}%
+
+La suite arrive bientôt ! 🙏`;
+}
+
+```
+        const encoded = encodeURIComponent(msg);
+        let url = '';
+        
+        switch(method) {
+            case 'whatsapp':
+                const cleanPhone = phone.replace(/[^0-9]/g, '');
+                url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+                break;
+            case 'sms':
+                url = phone ? `sms:${phone}?body=${encoded}` : `sms:?body=${encoded}`;
+                break;
+            case 'email':
+                const subj = encodeURIComponent(`💸 Je t'ai envoyé ${p.amount}€ !`);
+                url = email ? `mailto:${email}?subject=${subj}&body=${encoded}` : `mailto:?subject=${subj}&body=${encoded}`;
+                break;
+        }
+        
+        window.open(url, '_blank');
+        closeModal();
+        showNotification('Message prêt ! 📤', 'Plus qu\'à envoyer');
+        addHistory('📤', `Message envoyé à ${friendName}`);
+        saveState();
+    }
+
+    function createHearts(e) {
+        const container = document.createElement('div');
+        container.className = 'hearts-container';
+        document.body.appendChild(container);
+        
+        const hearts = ['💗', '💖', '💕', '✨', '🌸', '💝', '💸'];
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = (e.pageX + Math.random() * 100 - 50) + 'px';
+            heart.style.top = (e.pageY + Math.random() * 50 - 25) + 'px';
+            heart.style.fontSize = (16 + Math.random() * 16) + 'px';
+            heart.style.animationDelay = (Math.random() * 0.3) + 's';
+            container.appendChild(heart);
+        }
+        
+        setTimeout(() => container.remove(), 2500);
+    }
+
+    function createConfetti() {
+        const container = document.createElement('div');
+        container.className = 'confetti-container';
+        document.body.appendChild(container);
+        
+        const colors = ['#ec4899', '#f472b6', '#22c55e', '#fbbf24', '#3b82f6', '#a855f7', '#f97316'];
+        for (let i = 0; i < 150; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.background = colors[Math.floor(Math.random() * colors.length)];
+            c.style.animationDelay = Math.random() * 2 + 's';
+            c.style.animationDuration = (2 + Math.random() * 2) + 's';
+            container.appendChild(c);
+        }
+        
+        setTimeout(() => container.remove(), 5000);
+    }
+
+    function resetAll() {
+        if (!confirm('Remettre tous les versements à zéro ?')) return;
+        
+        Object.keys(payments).forEach(id => {
+            payments[id].completed = false;
+            document.getElementById(`check-${id}`).checked = false;
+            document.getElementById(`payment-${id}`).classList.remove('completed');
+            document.getElementById(`badge-${id}`).textContent = 'En attente';
+        });
+        
+        updateProgress();
+        addHistory('🔄', 'Tout réinitialisé');
+        saveState();
+        showNotification('Reset ! 💗', 'On repart de zéro');
+    }
+
+    function shareDocument() {
+        let paid = 0;
+        Object.values(payments).forEach(p => { if (p.completed) paid += p.amount; });
+        const remaining = totalDebt - paid;
+        const percent = Math.round((paid / totalDebt) * 100);
+        
+        const text = `💗 REMBOURSEMENT SEYDINA
+```
+
+💰 Total : 300 €
+✅ Déjà payé : ${paid} €
+⏳ Il reste : ${remaining} €
+📊 Progression : ${percent}%
+
+📅 Fin prévue : Mars 2025`;
+
+```
+        if (navigator.share) {
+            navigator.share({ title: `Remboursement ${friendName}`, text });
+        } else {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Copié ! 💗', 'Tu peux coller le message');
+            });
+        }
+        addHistory('📤', 'Récap partagé');
+    }
+
+    document.getElementById('creditor-phone').addEventListener('change', saveState);
+    document.getElementById('creditor-email').addEventListener('change', saveState);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+</script>
+```
+
+</body>
+</html>
